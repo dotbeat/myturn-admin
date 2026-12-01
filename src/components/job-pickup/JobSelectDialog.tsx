@@ -44,8 +44,8 @@ const columns = [
   { property: "id", label: "ID" },
   { property: "title", label: "求人名" },
   { property: "companyName", label: "企業名" },
-  { property: "jobType", label: "職種", headCellClass: "text-nowrap" },
-  { property: "industry", label: "業界", headCellClass: "text-nowrap" },
+  { property: "jobType", label: "職種" },
+  { property: "industry", label: "業界" },
   { property: "action", label: "" },
 ] as const satisfies TableColumn[];
 
@@ -164,8 +164,16 @@ function JobSelectDialogContent({
         {job.companyName}
       </Typography>
     ),
-    jobType: getSelectItem(jobTypes, job.jobType)?.label ?? "",
-    industry: getSelectItem(industries, job.industry)?.label ?? "",
+    jobType: (
+      <Typography className="text-sm text-nowrap">
+        {getSelectItem(jobTypes, job.jobType)?.label ?? ""}
+      </Typography>
+    ),
+    industry: (
+      <Typography className="text-sm text-nowrap">
+        {getSelectItem(industries, job.industry)?.label ?? ""}
+      </Typography>
+    ),
     action: (
       <Button
         className="border border-(--myturn-sub-text) px-2 py-1 text-nowrap"
